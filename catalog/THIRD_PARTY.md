@@ -103,6 +103,16 @@ known from Utopia, and the Design Tokens Community Group format. iconify-icon-se
 public Iconify API (https://api.iconify.design, no key) and reports each icon set's own licence
 as the API returns it; icons themselves are not bundled.
 
+## Widgets (`widgets/*.cade-widget.json`) and workflows (`workflows/*.cade-workflow.json`)
+
+The eight widgets (spend-today, run-queue, recent-runs, goal-progress, agent-roster,
+active-workflows, clock-and-next-schedule, notes-scratchpad) are original to this catalogue,
+GPL-3.0-or-later. Each is one HTML page with no outside scripts, fonts or requests; it reads
+the app's own local API through the widget SDK.
+
+The five Twilio workflows are the starter workflows CADE AGNTS itself ships
+(`assets/templates/twilio/` in the app's repository), GPL-3.0-or-later.
+
 ## Licence texts
 
 `licenses/` holds the full licence texts referred to above for the agents (which, being single

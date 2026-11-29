@@ -1,0 +1,254 @@
+{
+  "_format": "cade-workflow",
+  "_version": "1.0",
+  "payload": {
+    "name": "Twilio phone menu",
+    "description": "An IVR: callers hear a menu, press 1 or 2, and are put through to sales or support.",
+    "category": "",
+    "nodes": [
+      {
+        "id": "call",
+        "text": "Incoming Call",
+        "type": "twilio-trigger",
+        "category": "trigger",
+        "x": 160,
+        "y": 96,
+        "parameters": {
+          "connection": "",
+          "path": "phone-menu",
+          "responseMode": "Using Twilio Reply node",
+          "publicUrl": ""
+        }
+      },
+      {
+        "id": "menu",
+        "text": "Main Menu",
+        "type": "twilio-reply",
+        "category": "utility",
+        "x": 160,
+        "y": 272,
+        "parameters": {
+          "verbs": {
+            "verb": [
+              {
+                "verb": "Gather",
+                "value": "Thanks for calling. For sales, press 1. For support, press 2.",
+                "attributes": "input=dtmf; numDigits=1; timeout=5; action=phone-menu-choice"
+              },
+              {
+                "verb": "Say",
+                "value": "We didn't get a choice. Goodbye.",
+                "attributes": ""
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "choice",
+        "text": "Menu Choice",
+        "type": "twilio-trigger",
+        "category": "trigger",
+        "x": 160,
+        "y": 496,
+        "parameters": {
+          "connection": "",
+          "path": "phone-menu-choice",
+          "responseMode": "Using Twilio Reply node",
+          "publicUrl": ""
+        }
+      },
+      {
+        "id": "route",
+        "text": "Route Digits",
+        "type": "switch",
+        "category": "utility",
+        "x": 160,
+        "y": 672,
+        "parameters": {
+          "mode": "Rules",
+          "itemsFrom": "",
+          "rules": [
+            {
+              "label": "Sales",
+              "combinator": "and",
+              "conditions": [
+                {
+                  "left": "{{$json.Digits}}",
+                  "type": "string",
+                  "operator": "equals",
+                  "right": "1"
+                }
+              ]
+            },
+            {
+              "label": "Support",
+              "combinator": "and",
+              "conditions": [
+                {
+                  "left": "{{$json.Digits}}",
+                  "type": "string",
+                  "operator": "equals",
+                  "right": "2"
+                }
+              ]
+            }
+          ],
+          "allMatches": false,
+          "fallback": "Extra Output",
+          "ignoreCase": false,
+          "looseTypes": false
+        }
+      },
+      {
+        "id": "sales",
+        "text": "To Sales",
+        "type": "twilio-reply",
+        "category": "utility",
+        "x": -80,
+        "y": 880,
+        "parameters": {
+          "verbs": {
+            "verb": [
+              {
+                "verb": "Say",
+                "value": "Connecting you to sales.",
+                "attributes": ""
+              },
+              {
+                "verb": "Dial Number",
+                "value": "+15555550101",
+                "attributes": ""
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "support",
+        "text": "To Support",
+        "type": "twilio-reply",
+        "category": "utility",
+        "x": 160,
+        "y": 880,
+        "parameters": {
+          "verbs": {
+            "verb": [
+              {
+                "verb": "Say",
+                "value": "Connecting you to support.",
+                "attributes": ""
+              },
+              {
+                "verb": "Dial Number",
+                "value": "+15555550102",
+                "attributes": ""
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "other",
+        "text": "Not An Option",
+        "type": "twilio-reply",
+        "category": "utility",
+        "x": 400,
+        "y": 880,
+        "parameters": {
+          "verbs": {
+            "verb": [
+              {
+                "verb": "Say",
+                "value": "Sorry, that isn't one of the choices.",
+                "attributes": ""
+              },
+              {
+                "verb": "Redirect",
+                "value": "phone-menu",
+                "attributes": ""
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "call-menu",
+        "start": {
+          "id": "call",
+          "type": "output"
+        },
+        "end": {
+          "id": "menu",
+          "type": "input"
+        }
+      },
+      {
+        "id": "choice-route",
+        "start": {
+          "id": "choice",
+          "type": "output"
+        },
+        "end": {
+          "id": "route",
+          "type": "input"
+        }
+      },
+      {
+        "id": "route-sales",
+        "start": {
+          "id": "route",
+          "type": "out_0"
+        },
+        "end": {
+          "id": "sales",
+          "type": "input"
+        }
+      },
+      {
+        "id": "route-support",
+        "start": {
+          "id": "route",
+          "type": "out_1"
+        },
+        "end": {
+          "id": "support",
+          "type": "input"
+        }
+      },
+      {
+        "id": "route-other",
+        "start": {
+          "id": "route",
+          "type": "out_2"
+        },
+        "end": {
+          "id": "other",
+          "type": "input"
+        }
+      }
+    ],
+    "zoomLevel": 1,
+    "canvasOffsetX": 0,
+    "canvasOffsetY": 0,
+    "isTinyNodeMode": false,
+    "isShareable": false,
+    "customTools": [],
+    "canvas": {
+      "notes": [
+        {
+          "id": "setup",
+          "text": "## Twilio phone menu\n\nSet before you activate it:\n\n- **Twilio connection**: Plugins → Integrations → Twilio, with the Account SID and the **Auth Token** (the triggers check Twilio's signature with it). Leave each node's Connection empty to use your only Twilio connection, or type its name.\n- **Public address**: Plugins → Webhooks. Twilio must reach this app over the internet; every Twilio Trigger shows its full URL, `<public address>/twilio/<path>`.\n- **Your Twilio number** → Voice Configuration → *A call comes in*: Webhook, HTTP POST, the **Incoming Call** trigger's URL (`…/twilio/phone-menu`).\n- The menu's answer goes to `phone-menu-choice` (the Gather's `action`, relative to the first URL), the **Menu Choice** trigger: nothing to set in Twilio for it.\n- **To Sales** / **To Support**: replace the placeholder numbers `+15555550101` and `+15555550102` with the phones to ring.\n- **Activate** the workflow: its triggers answer only while it is active.",
+          "color": "yellow",
+          "x": 520,
+          "y": 96,
+          "w": 380,
+          "h": 420
+        }
+      ]
+    }
+  },
+  "exported_at": "2026-11-14T00:00:00+00:00"
+}

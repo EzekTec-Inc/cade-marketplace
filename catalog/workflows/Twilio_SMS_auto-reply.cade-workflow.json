@@ -1,0 +1,77 @@
+{
+  "_format": "cade-workflow",
+  "_version": "1.0",
+  "payload": {
+    "name": "Twilio SMS auto-reply",
+    "description": "Answers every text message to your Twilio number with a fixed reply.",
+    "category": "",
+    "nodes": [
+      {
+        "id": "sms",
+        "text": "Incoming Message",
+        "type": "twilio-trigger",
+        "category": "trigger",
+        "x": 160,
+        "y": 96,
+        "parameters": {
+          "connection": "",
+          "path": "sms-auto-reply",
+          "responseMode": "Using Twilio Reply node",
+          "publicUrl": ""
+        }
+      },
+      {
+        "id": "answer",
+        "text": "Auto Reply",
+        "type": "twilio-reply",
+        "category": "utility",
+        "x": 160,
+        "y": 272,
+        "parameters": {
+          "verbs": {
+            "verb": [
+              {
+                "verb": "Message",
+                "value": "Thanks for your message! We'll get back to you soon.",
+                "attributes": ""
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "sms-answer",
+        "start": {
+          "id": "sms",
+          "type": "output"
+        },
+        "end": {
+          "id": "answer",
+          "type": "input"
+        }
+      }
+    ],
+    "zoomLevel": 1,
+    "canvasOffsetX": 0,
+    "canvasOffsetY": 0,
+    "isTinyNodeMode": false,
+    "isShareable": false,
+    "customTools": [],
+    "canvas": {
+      "notes": [
+        {
+          "id": "setup",
+          "text": "## Twilio SMS auto-reply\n\nSet before you activate it:\n\n- **Twilio connection**: Plugins → Integrations → Twilio, with the Account SID and the **Auth Token** (the triggers check Twilio's signature with it). Leave each node's Connection empty to use your only Twilio connection, or type its name.\n- **Public address**: Plugins → Webhooks. Twilio must reach this app over the internet; every Twilio Trigger shows its full URL, `<public address>/twilio/<path>`.\n- **Your Twilio number** → Messaging Configuration → *A message comes in*: Webhook, HTTP POST, the **Incoming Message** trigger's URL (`…/twilio/sms-auto-reply`).\n- **Auto Reply**: change the text as you like.\n- **Activate** the workflow: its triggers answer only while it is active.",
+          "color": "yellow",
+          "x": 520,
+          "y": 96,
+          "w": 380,
+          "h": 340
+        }
+      ]
+    }
+  },
+  "exported_at": "2026-11-14T00:00:00+00:00"
+}
