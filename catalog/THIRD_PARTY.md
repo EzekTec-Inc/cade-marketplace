@@ -103,6 +103,10 @@ known from Utopia, and the Design Tokens Community Group format. iconify-icon-se
 public Iconify API (https://api.iconify.design, no key) and reports each icon set's own licence
 as the API returns it; icons themselves are not bundled.
 
+contact-centre-pack is a pack made with the app's Pack Studio from this catalogue's own
+items (four contact-centre agents and two of the Twilio starter workflows), GPL-3.0-or-later
+(`LICENSE` in the package). It carries no tool code.
+
 ## Widgets (`widgets/*.cade-widget.json`) and workflows (`workflows/*.cade-workflow.json`)
 
 The eight widgets (spend-today, run-queue, recent-runs, goal-progress, agent-roster,

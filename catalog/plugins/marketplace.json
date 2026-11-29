@@ -82,6 +82,15 @@
       "integrity": "sha256-g/6vQDGzZ2Z1uzMPJGW8SzvE9ee7G3l4FVPKwoDpbT4="
     },
     {
+      "file": "contact-centre-pack.agnt",
+      "displayName": "Contact Centre Pack",
+      "version": "1.0.0",
+      "description": "Four contact-centre agents (call summary, follow-up draft, quality review, answers from your documents) with two Twilio starter workflows.",
+      "category": "productivity",
+      "author": "CADE AGNTS",
+      "integrity": "sha256-BquykVMwDFn/M+dUICjKq53CMSQgYc7qF97f29VrX3k="
+    },
+    {
       "file": "cua-toolkit.agnt",
       "displayName": "Cua Computer-Use Toolkit",
       "version": "0.3.5",
