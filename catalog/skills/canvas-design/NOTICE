@@ -1,0 +1,17 @@
+canvas-design
+
+This skill is a modified copy of material by Anthropic, PBC.
+
+Source:   https://github.com/anthropics/skills
+Commit:   3d59511518591fa82e6cfcf0438d68dd5dad3e76
+Path:     skills/canvas-design
+Licence:  Apache License 2.0 (LICENSE.txt)
+
+Modified for the CADE AGNTS marketplace catalogue (2026-11-29). Changes:
+- Frontmatter rewritten for CADE AGNTS (one-sentence description, licence, metadata with version, author, category, icon and source; allowed-tools added with CADE AGNTS tool names).
+- "the next Claude" reads "the next pass" (two places); the font sentence names the skill's canvas-fonts folder and list_files.
+- "MAKING THE FILES" section added: Pillow and ReportLab install line, a cross-platform example script, review with analyze_image, the fonts' licence, and a rule against claiming files that were not written.
+- canvas-fonts/InstrumentSerif-Regular.ttf and canvas-fonts/InstrumentSerif-Italic.ttf not bundled: the source has no licence file for Instrument Serif. All other fonts and every *-OFL.txt file unchanged.
+- Attribution footer added.
+
+Third-party fonts: the files in canvas-fonts/ are not Anthropic's and not covered by LICENSE.txt. Each family is under the SIL Open Font License 1.1, with its copyright notice and licence text in the <Family>-OFL.txt file beside it. The IBM Plex Serif files have no file of their own in the source; they are covered by IBMPlexMono-OFL.txt (Copyright IBM Corp., Reserved Font Name "Plex").

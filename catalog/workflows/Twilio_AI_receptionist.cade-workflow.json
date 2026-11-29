@@ -1,0 +1,114 @@
+{
+  "_format": "cade-workflow",
+  "_version": "1.0",
+  "payload": {
+    "name": "Twilio AI receptionist",
+    "description": "Calls are connected to an AI voice agent through ConversationRelay; a model answers what the caller says.",
+    "category": "",
+    "nodes": [
+      {
+        "id": "call",
+        "text": "Incoming Call",
+        "type": "twilio-trigger",
+        "category": "trigger",
+        "x": 160,
+        "y": 96,
+        "parameters": {
+          "connection": "",
+          "path": "receptionist",
+          "responseMode": "Using Twilio Reply node",
+          "publicUrl": ""
+        }
+      },
+      {
+        "id": "connect",
+        "text": "Connect To Agent",
+        "type": "twilio-reply",
+        "category": "utility",
+        "x": 160,
+        "y": 272,
+        "parameters": {
+          "verbs": {
+            "verb": [
+              {
+                "verb": "Connect ConversationRelay",
+                "value": "wss://your-public-address/voice-agent/receptionist-agent",
+                "attributes": "welcomeGreeting=Hello, thanks for calling. How can I help you today?"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "voice",
+        "text": "Caller Speaks",
+        "type": "twilio-voice-agent",
+        "category": "trigger",
+        "x": 160,
+        "y": 496,
+        "parameters": {
+          "path": "receptionist-agent",
+          "connection": ""
+        }
+      },
+      {
+        "id": "answer",
+        "text": "Receptionist",
+        "type": "llm-chain",
+        "category": "action",
+        "x": 160,
+        "y": 672,
+        "parameters": {
+          "provider": "OpenAI",
+          "model": "gpt-4o-mini",
+          "systemMessage": "You are the phone receptionist of a small business. Your words are spoken to the caller: answer in one or two short sentences, with no lists, links or formatting. If you can't help, offer to take a message.",
+          "prompt": "{{CallerSpeaks.text}}"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "call-connect",
+        "start": {
+          "id": "call",
+          "type": "output"
+        },
+        "end": {
+          "id": "connect",
+          "type": "input"
+        }
+      },
+      {
+        "id": "voice-answer",
+        "start": {
+          "id": "voice",
+          "type": "output"
+        },
+        "end": {
+          "id": "answer",
+          "type": "input"
+        }
+      }
+    ],
+    "zoomLevel": 1,
+    "canvasOffsetX": 0,
+    "canvasOffsetY": 0,
+    "isTinyNodeMode": false,
+    "isShareable": false,
+    "customTools": [],
+    "canvas": {
+      "notes": [
+        {
+          "id": "setup",
+          "text": "## Twilio AI receptionist\n\nSet before you activate it:\n\n- **Twilio connection**: Plugins → Integrations → Twilio, with the Account SID and the **Auth Token** (the triggers check Twilio's signature with it). Leave each node's Connection empty to use your only Twilio connection, or type its name.\n- **Public address**: Plugins → Webhooks. Twilio must reach this app over the internet; every Twilio Trigger shows its full URL, `<public address>/twilio/<path>`.\n- **Connect To Agent**: replace `wss://your-public-address` with your public address (`https://` becomes `wss://`); the **Caller Speaks** trigger shows the full `wss://` URL.\n- **Receptionist**: choose the provider and model (and save that provider's API key), and write your business's details into its instructions.\n- **Your Twilio number** → Voice Configuration → *A call comes in*: Webhook, HTTP POST, the **Incoming Call** trigger's URL (`…/twilio/receptionist`).\n- ConversationRelay needs Twilio's AI/ML features addendum accepted (Twilio's ConversationRelay onboarding).\n- **Activate** the workflow: its triggers answer only while it is active.",
+          "color": "yellow",
+          "x": 520,
+          "y": 96,
+          "w": 380,
+          "h": 500
+        }
+      ]
+    }
+  },
+  "exported_at": "2026-11-14T00:00:00+00:00"
+}

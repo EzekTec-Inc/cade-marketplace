@@ -1,0 +1,18 @@
+skill-creator
+
+This skill is a modified copy of material by Anthropic, PBC.
+
+Source:   https://github.com/anthropics/skills
+Commit:   3d59511518591fa82e6cfcf0438d68dd5dad3e76
+Path:     skills/skill-creator
+Licence:  Apache License 2.0 (LICENSE.txt)
+
+Modified for the CADE AGNTS marketplace catalogue (2026-11-29). Changes:
+- Frontmatter rewritten for CADE AGNTS (one-sentence description, licence, metadata with version, author, category, icon and source; allowed-tools added with CADE AGNTS tool names). The source SKILL.md had no licence line; the skill's LICENSE.txt is Apache License 2.0.
+- scripts/run_eval.py, scripts/run_loop.py, scripts/improve_description.py, scripts/generate_report.py and scripts/utils.py not bundled: they drive the `claude` command-line client and the Anthropic API, and run_eval.py uses select() on a pipe, which does not work on Windows. "Description Optimization" step 3 now describes the same train/test loop done by hand, and "How skill triggering works" is worded for CADE AGNTS (activate_skill).
+- SKILL.md: references to Claude, Claude Code, Claude.ai and Cowork replaced by the agent or CADE AGNTS; subagent steps reworded as separate agents where the app offers them; the "Claude.ai-specific instructions" and "Cowork-Specific Instructions" sections replaced by "Working without separate agents"; the /skill-test mention removed.
+- SKILL.md: the viewer is generated as a static HTML file (--static) and opened with the platform's command, instead of nohup, a background server and kill; cp -r replaced by a Python copytree one-liner; the /tmp path and `open` command for the eval review page replaced by a workspace path and open/start/xdg-open; commands run with python -X utf8 so they work on Windows.
+- SKILL.md: timing capture no longer relies on task notifications; the present_files packaging step replaced by a "Validate and package" section (quick_validate, package_skill, python -m pip install pyyaml); notes added on allowed-tools and metadata in CADE AGNTS frontmatter, on cross-platform scripts, and on never reporting runs or scores that did not happen.
+- eval-viewer/viewer.html: two sentences that named Claude Code reworded. references/schemas.md: the timing "How to capture" sentence reworded. agents/grader.md: "executor subagent" reads "the executor run".
+- agents/analyzer.md, agents/comparator.md, assets/eval_review.html, eval-viewer/generate_review.py, scripts/__init__.py, scripts/aggregate_benchmark.py, scripts/package_skill.py and scripts/quick_validate.py unchanged.
+- Attribution footer added.

@@ -1,0 +1,187 @@
+{
+  "_format": "cade-workflow",
+  "_version": "1.0",
+  "payload": {
+    "name": "Twilio missed-call text-back",
+    "description": "Calls ring your phone; when nobody answers (or it's busy or fails), the caller gets a text.",
+    "category": "",
+    "nodes": [
+      {
+        "id": "call",
+        "text": "Incoming Call",
+        "type": "twilio-trigger",
+        "category": "trigger",
+        "x": 160,
+        "y": 96,
+        "parameters": {
+          "connection": "",
+          "path": "missed-call",
+          "responseMode": "Using Twilio Reply node",
+          "publicUrl": ""
+        }
+      },
+      {
+        "id": "ring",
+        "text": "Ring Your Phone",
+        "type": "twilio-reply",
+        "category": "utility",
+        "x": 160,
+        "y": 272,
+        "parameters": {
+          "verbs": {
+            "verb": [
+              {
+                "verb": "Dial Number",
+                "value": "+15555550103",
+                "attributes": "timeout=20; action=missed-call-status"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "status",
+        "text": "Dial Finished",
+        "type": "twilio-trigger",
+        "category": "trigger",
+        "x": 160,
+        "y": 496,
+        "parameters": {
+          "connection": "",
+          "path": "missed-call-status",
+          "responseMode": "Using Twilio Reply node",
+          "publicUrl": ""
+        }
+      },
+      {
+        "id": "missed",
+        "text": "Missed?",
+        "type": "if",
+        "category": "utility",
+        "x": 160,
+        "y": 672,
+        "parameters": {
+          "itemsFrom": "",
+          "conditions": [
+            {
+              "left": "{{$json.DialCallStatus}}",
+              "type": "string",
+              "operator": "regex",
+              "right": "^(no-answer|busy|failed)$"
+            }
+          ],
+          "ignoreCase": false,
+          "looseTypes": false
+        }
+      },
+      {
+        "id": "text",
+        "text": "Text The Caller",
+        "type": "twilio",
+        "category": "action",
+        "x": 160,
+        "y": 848,
+        "parameters": {
+          "connection": "",
+          "operation": "SMS: Send",
+          "from": "{{DialFinished.To}}",
+          "to": "{{DialFinished.From}}",
+          "toWhatsapp": false,
+          "message": "Sorry we missed your call! Reply to this text and we'll get back to you.",
+          "mediaUrl": "",
+          "statusCallback": ""
+        }
+      },
+      {
+        "id": "sorry",
+        "text": "Tell The Caller",
+        "type": "twilio-reply",
+        "category": "utility",
+        "x": 160,
+        "y": 1024,
+        "parameters": {
+          "verbs": {
+            "verb": [
+              {
+                "verb": "Say",
+                "value": "Sorry, we couldn't take your call. We have sent you a text message.",
+                "attributes": ""
+              },
+              {
+                "verb": "Hangup",
+                "value": "",
+                "attributes": ""
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "call-ring",
+        "start": {
+          "id": "call",
+          "type": "output"
+        },
+        "end": {
+          "id": "ring",
+          "type": "input"
+        }
+      },
+      {
+        "id": "status-missed",
+        "start": {
+          "id": "status",
+          "type": "output"
+        },
+        "end": {
+          "id": "missed",
+          "type": "input"
+        }
+      },
+      {
+        "id": "missed-text",
+        "start": {
+          "id": "missed",
+          "type": "out_0"
+        },
+        "end": {
+          "id": "text",
+          "type": "input"
+        }
+      },
+      {
+        "id": "text-sorry",
+        "start": {
+          "id": "text",
+          "type": "output"
+        },
+        "end": {
+          "id": "sorry",
+          "type": "input"
+        }
+      }
+    ],
+    "zoomLevel": 1,
+    "canvasOffsetX": 0,
+    "canvasOffsetY": 0,
+    "isTinyNodeMode": false,
+    "isShareable": false,
+    "customTools": [],
+    "canvas": {
+      "notes": [
+        {
+          "id": "setup",
+          "text": "## Twilio missed-call text-back\n\nSet before you activate it:\n\n- **Twilio connection**: Plugins → Integrations → Twilio, with the Account SID and the **Auth Token** (the triggers check Twilio's signature with it). Leave each node's Connection empty to use your only Twilio connection, or type its name.\n- **Public address**: Plugins → Webhooks. Twilio must reach this app over the internet; every Twilio Trigger shows its full URL, `<public address>/twilio/<path>`.\n- **Ring Your Phone**: replace the placeholder `+15555550103` with the phone to ring.\n- **Your Twilio number** → Voice Configuration → *A call comes in*: Webhook, HTTP POST, the **Incoming Call** trigger's URL (`…/twilio/missed-call`). The number must be able to send SMS: the text goes from it.\n- When the dialled phone doesn't answer, is busy or fails, Twilio posts `DialCallStatus` to `missed-call-status` (the Dial's `action`, relative to that URL): the **Dial Finished** trigger.\n- **Activate** the workflow: its triggers answer only while it is active.",
+          "color": "yellow",
+          "x": 520,
+          "y": 96,
+          "w": 380,
+          "h": 460
+        }
+      ]
+    }
+  },
+  "exported_at": "2026-11-14T00:00:00+00:00"
+}

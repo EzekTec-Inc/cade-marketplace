@@ -1,0 +1,15 @@
+web-artifacts-builder
+
+This skill is a modified copy of material by Anthropic, PBC.
+
+Source:   https://github.com/anthropics/skills
+Commit:   3d59511518591fa82e6cfcf0438d68dd5dad3e76
+Path:     skills/web-artifacts-builder
+Licence:  Apache License 2.0 (LICENSE.txt)
+
+Modified for the CADE AGNTS marketplace catalogue (2026-11-29). Changes:
+- Frontmatter rewritten for CADE AGNTS (one-sentence description, licence, metadata with version, author, category, icon and source; allowed-tools added with CADE AGNTS tool names).
+- scripts/init-artifact.sh and scripts/bundle-artifact.sh (bash) replaced by Python ports, scripts/init_artifact.py and scripts/bundle_artifact.py, which run on Windows, macOS and Linux. Differences from the bash scripts: pnpm is run through npx when it is not installed or not usable, instead of installing it globally with npm; create-vite is called with --no-interactive; the Tailwind config is written as tailwind.config.cjs; tsconfig path aliases are added without baseUrl (TypeScript 6 and later reject it); the fixed list of Radix UI and helper packages is no longer installed up front, because the shadcn CLI installs what each component needs; react-resizable-panels is set to ^2 when the resizable component is added; the bundler turns on Parcel's packageExports setting in package.json so current Radix UI packages resolve; --components, --no-components, --project and --output options added.
+- scripts/shadcn-components.tar.gz not bundled: it holds shadcn/ui component source (a third-party project under the MIT licence) with no licence file. init_artifact.py fetches the same 42 components from the shadcn/ui registry with its CLI (pinned to shadcn@2.1.8) and writes src/lib/utils.ts itself; hooks/use-toast.ts and components/ui/toaster.tsx come from the registry with the toast component.
+- SKILL.md: "claude.ai artifacts" described as one self-contained HTML file; requirements and a failure-reporting rule added; steps name the Python scripts, the component options and how to add a component later; step 4 gives the file path or opens it with open/start/xdg-open; step 5 names analyze_image.
+- Attribution footer added.

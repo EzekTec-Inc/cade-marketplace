@@ -1,0 +1,15 @@
+internal-comms
+
+This skill is a modified copy of material by Anthropic, PBC.
+
+Source:   https://github.com/anthropics/skills
+Commit:   3d59511518591fa82e6cfcf0438d68dd5dad3e76
+Path:     skills/internal-comms
+Licence:  Apache License 2.0 (LICENSE.txt)
+
+Modified for the CADE AGNTS marketplace catalogue (2026-11-29). Changes:
+- Frontmatter rewritten for CADE AGNTS (one-sentence description, licence, metadata with version, author, category, icon and source; allowed-tools added with CADE AGNTS tool names).
+- "Claude should use this skill whenever ..." removed from the description.
+- "Where the facts come from" section added: the sources named in examples/ (Slack, email, calendar, documents) exist only when a plugin or MCP server for them is connected; otherwise ask the user; never invent figures, names, links or announcements.
+- examples/ (3p-updates.md, company-newsletter.md, faq-answers.md, general-comms.md) unchanged.
+- Attribution footer added.

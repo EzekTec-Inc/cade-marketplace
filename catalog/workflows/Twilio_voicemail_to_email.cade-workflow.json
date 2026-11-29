@@ -1,0 +1,203 @@
+{
+  "_format": "cade-workflow",
+  "_version": "1.0",
+  "payload": {
+    "name": "Twilio voicemail to email",
+    "description": "Callers leave a message; when Twilio has the recording, its link is emailed to you.",
+    "category": "",
+    "nodes": [
+      {
+        "id": "call",
+        "text": "Incoming Call",
+        "type": "twilio-trigger",
+        "category": "trigger",
+        "x": 160,
+        "y": 96,
+        "parameters": {
+          "connection": "",
+          "path": "voicemail",
+          "responseMode": "Using Twilio Reply node",
+          "publicUrl": ""
+        }
+      },
+      {
+        "id": "greet",
+        "text": "Take A Message",
+        "type": "twilio-reply",
+        "category": "utility",
+        "x": 160,
+        "y": 272,
+        "parameters": {
+          "verbs": {
+            "verb": [
+              {
+                "verb": "Say",
+                "value": "Sorry, no one can take your call. Please leave a message after the beep, and press the pound key when you are done.",
+                "attributes": ""
+              },
+              {
+                "verb": "Record",
+                "value": "",
+                "attributes": "maxLength=120; finishOnKey=#; action=voicemail-done; recordingStatusCallback=voicemail-recording; recordingStatusCallbackEvent=completed"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "done",
+        "text": "Message Taken",
+        "type": "twilio-trigger",
+        "category": "trigger",
+        "x": -120,
+        "y": 496,
+        "parameters": {
+          "connection": "",
+          "path": "voicemail-done",
+          "responseMode": "Using Twilio Reply node",
+          "publicUrl": ""
+        }
+      },
+      {
+        "id": "bye",
+        "text": "Say Goodbye",
+        "type": "twilio-reply",
+        "category": "utility",
+        "x": -120,
+        "y": 672,
+        "parameters": {
+          "verbs": {
+            "verb": [
+              {
+                "verb": "Say",
+                "value": "Thank you. Goodbye.",
+                "attributes": ""
+              },
+              {
+                "verb": "Hangup",
+                "value": "",
+                "attributes": ""
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "rec",
+        "text": "Recording Ready",
+        "type": "twilio-trigger",
+        "category": "trigger",
+        "x": 240,
+        "y": 496,
+        "parameters": {
+          "connection": "",
+          "path": "voicemail-recording",
+          "responseMode": "Using Twilio Reply node",
+          "publicUrl": ""
+        }
+      },
+      {
+        "id": "ok",
+        "text": "Recording Completed",
+        "type": "if",
+        "category": "utility",
+        "x": 240,
+        "y": 672,
+        "parameters": {
+          "itemsFrom": "",
+          "conditions": [
+            {
+              "left": "{{$json.RecordingStatus}}",
+              "type": "string",
+              "operator": "equals",
+              "right": "completed"
+            }
+          ],
+          "ignoreCase": false,
+          "looseTypes": false
+        }
+      },
+      {
+        "id": "mail",
+        "text": "Email The Message",
+        "type": "send-email",
+        "category": "action",
+        "x": 240,
+        "y": 848,
+        "parameters": {
+          "to": "you@example.com",
+          "subject": "New voicemail ({{RecordingReady.RecordingDuration}} s)",
+          "body": "A caller left a voicemail of {{RecordingReady.RecordingDuration}} seconds.\n\nRecording: {{RecordingReady.RecordingUrl}}\nCall SID: {{RecordingReady.CallSid}}",
+          "senderName": "",
+          "attachments": ""
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "call-greet",
+        "start": {
+          "id": "call",
+          "type": "output"
+        },
+        "end": {
+          "id": "greet",
+          "type": "input"
+        }
+      },
+      {
+        "id": "done-bye",
+        "start": {
+          "id": "done",
+          "type": "output"
+        },
+        "end": {
+          "id": "bye",
+          "type": "input"
+        }
+      },
+      {
+        "id": "rec-ok",
+        "start": {
+          "id": "rec",
+          "type": "output"
+        },
+        "end": {
+          "id": "ok",
+          "type": "input"
+        }
+      },
+      {
+        "id": "ok-mail",
+        "start": {
+          "id": "ok",
+          "type": "out_0"
+        },
+        "end": {
+          "id": "mail",
+          "type": "input"
+        }
+      }
+    ],
+    "zoomLevel": 1,
+    "canvasOffsetX": 0,
+    "canvasOffsetY": 0,
+    "isTinyNodeMode": false,
+    "isShareable": false,
+    "customTools": [],
+    "canvas": {
+      "notes": [
+        {
+          "id": "setup",
+          "text": "## Twilio voicemail to email\n\nSet before you activate it:\n\n- **Twilio connection**: Plugins → Integrations → Twilio, with the Account SID and the **Auth Token** (the triggers check Twilio's signature with it). Leave each node's Connection empty to use your only Twilio connection, or type its name.\n- **Public address**: Plugins → Webhooks. Twilio must reach this app over the internet; every Twilio Trigger shows its full URL, `<public address>/twilio/<path>`.\n- **Email server**: Plugins → Email Server (the Send Email node mails through it).\n- **Email The Message**: replace `you@example.com` with your address.\n- **Your Twilio number** → Voice Configuration → *A call comes in*: Webhook, HTTP POST, the **Incoming Call** trigger's URL (`…/twilio/voicemail`).\n- `voicemail-done` (the Record's `action`) and `voicemail-recording` (its `recordingStatusCallback`) are relative to that URL: nothing to set in Twilio for them.\n- **Activate** the workflow: its triggers answer only while it is active.",
+          "color": "yellow",
+          "x": 520,
+          "y": 96,
+          "w": 380,
+          "h": 460
+        }
+      ]
+    }
+  },
+  "exported_at": "2026-11-14T00:00:00+00:00"
+}

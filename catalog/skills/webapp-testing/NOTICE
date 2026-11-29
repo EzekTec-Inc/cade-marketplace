@@ -1,0 +1,15 @@
+webapp-testing
+
+This skill is a modified copy of material by Anthropic, PBC.
+
+Source:   https://github.com/anthropics/skills
+Commit:   3d59511518591fa82e6cfcf0438d68dd5dad3e76
+Path:     skills/webapp-testing
+Licence:  Apache License 2.0 (LICENSE.txt)
+
+Modified for the CADE AGNTS marketplace catalogue (2026-11-29). Changes:
+- Frontmatter rewritten for CADE AGNTS (one-sentence description, licence, metadata with version, author, category, icon and source; allowed-tools added with CADE AGNTS tool names).
+- SKILL.md: Setup section added (python -m pip install playwright, python -m playwright install chromium) with a rule to report failures instead of claiming results; with_server.py commands written on one line each; screenshot path is in the working folder instead of /tmp; analyze_image named for looking at screenshots; two best-practice lines added (pathlib and Path.as_uri() for file URLs; report real output); spelling of "absolutely" corrected.
+- scripts/with_server.py: servers start in their own process group and are stopped together with their child processes (taskkill /T on Windows, killpg elsewhere) instead of terminating only the shell; server output goes to DEVNULL instead of unread pipes; usage text on one line.
+- examples/console_logging.py, examples/element_discovery.py, examples/static_html_automation.py: output paths /mnt/user-data/outputs and /tmp replaced by pathlib paths in the working folder; the file:// URL is built with Path.as_uri().
+- Attribution footer added.

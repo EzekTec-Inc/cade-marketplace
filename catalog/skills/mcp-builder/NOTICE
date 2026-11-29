@@ -1,0 +1,16 @@
+mcp-builder
+
+This skill is a modified copy of material by Anthropic, PBC.
+
+Source:   https://github.com/anthropics/skills
+Commit:   3d59511518591fa82e6cfcf0438d68dd5dad3e76
+Path:     skills/mcp-builder
+Licence:  Apache License 2.0 (LICENSE.txt)
+
+Modified for the CADE AGNTS marketplace catalogue (2026-11-29). Changes:
+- Frontmatter rewritten for CADE AGNTS (one-sentence description, licence, metadata with version, author, category, icon and source; allowed-tools added with CADE AGNTS tool names).
+- SKILL.md: "WebFetch" and "web search" replaced by the web_scrape and web_search tools; a line added on what to do when documentation cannot be fetched; a paragraph added on running build and test commands with execute_shell_command and reporting what could not be run; the evaluation-script bullet says the harness is optional and needs the user's own Anthropic API key.
+- reference/evaluation.md: "subagent" wording replaced by separate agents where the app offers them; a paragraph added saying scripts/evaluation.py is optional, calls Anthropic's API on the user's key, and how to evaluate without it; pip commands written as python -m pip; a PowerShell line added beside export ANTHROPIC_API_KEY; the six multi-line evaluation.py commands joined to one line each; attribution footer added.
+- reference/python_mcp_server.md: "use WebFetch" replaced by web_scrape (one line).
+- reference/mcp_best_practices.md, reference/node_mcp_server.md and scripts/ (connections.py, evaluation.py, example_evaluation.xml, requirements.txt) unchanged.
+- Attribution footer added.
