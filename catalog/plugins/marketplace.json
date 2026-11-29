@@ -1,69 +1,6 @@
 {
   "plugins": [
     {
-      "file": "atlas-cloud.agnt",
-      "displayName": "Atlas Cloud",
-      "version": "1.1.7",
-      "description": "Atlas Cloud unified AI API plugin for images, video, uploads, and chat. Supports Seedream 4.5/5.0 Lite, Flux, GPT-Image-2, Nano Banana 2, Ideogram, Qwen-Image, Wan-2.7, and OpenAI-compatible chat completions.",
-      "category": "ai",
-      "author": "CADE AGNTS",
-      "integrity": "sha256-niFIAjGeAjFMGlpggB8Eg+qxZ1rDPl01f6po5kkhxCo="
-    },
-    {
-      "file": "bankr-plugin.agnt",
-      "displayName": "Bankr",
-      "version": "2.0.0",
-      "description": "Bankr.bot integration for CADE AGNTS — AI-powered crypto trading, token launching, cross-chain swaps, Polymarket betting, and self-sustaining agent infrastructure across Base, Ethereum, Polygon, Unichain, and Solana.",
-      "category": "finance",
-      "author": "CADE AGNTS Team",
-      "integrity": "sha256-jRUz3njvCQ7B5HNg+l7jTJRskvJ1dHFT9ThT0+2CMxA="
-    },
-    {
-      "file": "bitcoin-price-checker.agnt",
-      "displayName": "Bitcoin Price",
-      "version": "1.0.0",
-      "description": "Retrieve the latest Bitcoin price in USD using the CoinGecko API.",
-      "category": "finance",
-      "author": "CADE AGNTS User",
-      "integrity": "sha256-/pGtpzlrEVV9RgpJ4Iswo3Dr9jchX34oWelRrjVt1Kk="
-    },
-    {
-      "file": "calculator-plugin.agnt",
-      "displayName": "Calculator",
-      "version": "1.0.0",
-      "description": "Provides arithmetic and scientific expression evaluation.",
-      "category": "utility",
-      "author": "CADE AGNTS User",
-      "integrity": "sha256-YF4gDgEifPUK2AwlpMoilmKMk8gQ4WOBTZgqaB70RjE="
-    },
-    {
-      "file": "calendly-plugin.agnt",
-      "displayName": "Calendly",
-      "version": "1.1.0",
-      "description": "Calendly scheduling automation for CADE AGNTS: list event types, fetch availability, create scheduling links, book invitees, cancel events, and trigger workflows on new bookings.",
-      "category": "productivity",
-      "author": "CADE AGNTS",
-      "integrity": "sha256-Qq88G8hCHdGIiRXvWgdggCM35QiVFnz6NINUILFhZas="
-    },
-    {
-      "file": "chucknorris-joke-plugin.agnt",
-      "displayName": "Chuck Norris Jokes",
-      "version": "1.0.0",
-      "description": "Fetch random Chuck Norris jokes from the public Chuck Norris API.",
-      "category": "entertainment",
-      "author": "CADE AGNTS User",
-      "integrity": "sha256-yKUVfSlNOlkQMTaQwOCUjil9OyKZrKX459fqgCTrZE8="
-    },
-    {
-      "file": "claude-agent-plugin.agnt",
-      "displayName": "Claude Agent",
-      "version": "1.0.0",
-      "description": "Autonomous Claude Agent powered by @anthropic-ai/claude-agent-sdk. This agent can use any available CADE AGNTS tools to accomplish complex tasks autonomously.",
-      "category": "ai",
-      "author": "CADE AGNTS Team",
-      "integrity": "sha256-twTaEkYKLp8hPoc+ZRJi8EE5/7F7PQU/rs62vd+LJc0="
-    },
-    {
       "file": "color-contrast-checker.agnt",
       "displayName": "Colour Contrast Checker",
       "version": "1.0.0",
@@ -91,15 +28,6 @@
       "integrity": "sha256-BquykVMwDFn/M+dUICjKq53CMSQgYc7qF97f29VrX3k="
     },
     {
-      "file": "cua-toolkit.agnt",
-      "displayName": "Cua Computer-Use Toolkit",
-      "version": "0.3.5",
-      "description": "Autonomous desktop computer-use for CADE AGNTS, powered by the Cua Driver (trycua/cua). Lets agents see windows, read accessibility trees + screenshots, click elements by index, type text, and run a full autonomous goal loop — all in the background without stealing your cursor or focus. Self-contained: cua-setup action=ensure installs the driver + starts the daemon in one call.",
-      "category": "utility",
-      "author": "Annie (CADE AGNTS)",
-      "integrity": "sha256-k0kZgD60+slJADR4QCmqHEpqDR+S5hwFyvf12b3F9KE="
-    },
-    {
       "file": "design-token-converter.agnt",
       "displayName": "Design Token Converter",
       "version": "1.0.0",
@@ -109,166 +37,13 @@
       "integrity": "sha256-JLWP5jQb5PtFBH1YEAXzO2JJj+xjzpdJMAiJIZAQs2c="
     },
     {
-      "file": "dice-roller-plugin.agnt",
-      "displayName": "Dice Roller",
-      "version": "1.0.1",
-      "description": "Rolls dice ranging from d1 to d20 with optional count and modifier.",
-      "category": "entertainment",
-      "author": "CADE AGNTS User",
-      "integrity": "sha256-zXSblGEy94m1YN/gf4gR42bcSZ0+PY0Tl0kGV6t8kOI="
-    },
-    {
-      "file": "discord-plugin.agnt",
-      "displayName": "Discord",
-      "version": "1.14.2",
-      "description": "Discord integration plugin for CADE AGNTS - Send messages (with automatic message chunking for content over Discord's 2000-char limit), manage roles, receive messages, upload files with inline video/image previews, and interact with Discord servers.",
-      "category": "social",
-      "author": "CADE AGNTS Team",
-      "integrity": "sha256-fGHuxPV1Dkq48LDFOYzH7O2FMnhzEs2sisKAP++2Y8U="
-    },
-    {
-      "file": "dropbox-plugin.agnt",
-      "displayName": "Dropbox",
+      "file": "folder-watcher.agnt",
+      "displayName": "Folder Watcher",
       "version": "1.0.0",
-      "description": "Dropbox integration plugin for CADE AGNTS - Manage files and folders in Dropbox.",
-      "category": "productivity",
-      "author": "CADE AGNTS",
-      "integrity": "sha256-qBURVhKs5Mc1voTud1lrprdWVQXGvjERGGsGDg5np24="
-    },
-    {
-      "file": "elevenlabs-plugin.agnt",
-      "displayName": "ElevenLabs",
-      "version": "1.0.0",
-      "description": "ElevenLabs voice AI for CADE AGNTS - text-to-speech (32+ languages), speech-to-text transcription with word-level timings, and voice library browsing. Industry-leading AI voice quality for videos, podcasts, and voiceovers.",
-      "category": "ai",
-      "author": "CADE AGNTS Team",
-      "integrity": "sha256-v4CabZHuv2F1y4Ea0oeFvgudCLUhp57OApmBolJbcvI="
-    },
-    {
-      "file": "ethereum-price-checker.agnt",
-      "displayName": "Ethereum Price",
-      "version": "1.0.1",
-      "description": "Retrieves the current price of Ethereum using the CoinGecko API.",
-      "category": "finance",
-      "author": "CADE AGNTS User",
-      "integrity": "sha256-jB/QJJNkbOW0yJf9PTgj1pehUUTzJoWJRho81237zqM="
-    },
-    {
-      "file": "facebook-api-plugin.agnt",
-      "displayName": "Facebook",
-      "version": "1.0.1",
-      "description": "Interact with the Facebook Graph API to post updates, fetch user/profile/page data, and manage Facebook content.",
-      "category": "social",
-      "author": "CADE AGNTS User",
-      "integrity": "sha256-QtajMGCOqU3YDPkFJbni6W5vRSHsrVCrZdlJWcalNEI="
-    },
-    {
-      "file": "fetch-tool-plugin.agnt",
-      "displayName": "HTTP Fetch",
-      "version": "1.0.1",
-      "description": "A generic fetch tool for making HTTP requests to external APIs or websites.",
-      "category": "utility",
-      "author": "CADE AGNTS User",
-      "integrity": "sha256-V/k6jtL+kOJFlrjKFXgS83Lcc2GiV5nve8XrcZkjMAs="
-    },
-    {
-      "file": "fibonacci-sequence-plugin.agnt",
-      "displayName": "Fibonacci",
-      "version": "1.0.1",
-      "description": "Provides utilities to calculate Fibonacci numbers and generate Fibonacci sequences.",
-      "category": "utility",
-      "author": "CADE AGNTS User",
-      "integrity": "sha256-8bhAUoD5vx8+ecgxUaF+vXjFz8IN7H5GAqXmQWuj+EA="
-    },
-    {
-      "file": "firecrawl-plugin.agnt",
-      "displayName": "Firecrawl",
-      "version": "1.0.0",
-      "description": "Web scraping plugin for CADE AGNTS using Firecrawl API - Extract clean markdown or HTML from any webpage.",
-      "category": "utility",
-      "author": "CADE AGNTS Team",
-      "integrity": "sha256-KGly8RCjbfTluQb7jqyegkRGMuD9kupmwKoXITduCc8="
-    },
-    {
-      "file": "fs-watcher-plugin.agnt",
-      "displayName": "File System Watcher",
-      "version": "1.0.1",
-      "description": "Watch a file or directory for changes and trigger workflows on create, modify, and delete events. A single path input auto-detects whether it is a file or a directory, supports recursive subfolder watching, glob ignore patterns, and write-stability debouncing.",
+      "description": "Starts a workflow when a file is added to, changed in or removed from a folder you choose (or when one file changes).",
       "category": "utility",
       "author": "CADE AGNTS",
-      "integrity": "sha256-3dGxGknIO/2AuIG5+fLAgiIN6HFz4fw/xcbbJe15Y4o="
-    },
-    {
-      "file": "github-plugin.agnt",
-      "displayName": "GitHub",
-      "version": "2.0.0",
-      "description": "GitHub integration plugin for CADE AGNTS - Full repository lifecycle: repos, branches, files, issues, comments, pull requests, reviews, releases, GitHub Actions/CI, and search. 46 actions.",
-      "category": "developer",
-      "author": "CADE AGNTS",
-      "integrity": "sha256-2/wUXPQf2rsb8C+eOud4Nix0Hxzg/EuWo2XkDv+RbuY="
-    },
-    {
-      "file": "gmail-plugin.agnt",
-      "displayName": "Gmail",
-      "version": "1.0.1",
-      "description": "Gmail integration plugin for CADE AGNTS - Send, reply, read, organize, and manage attachments.",
-      "category": "communication",
-      "author": "CADE AGNTS",
-      "integrity": "sha256-pbUCzISK77MVhlmAuaZRpGHQ1v9IdjPJ3txQGyx4t1I="
-    },
-    {
-      "file": "google-calendar-plugin.agnt",
-      "displayName": "Google Calendar",
-      "version": "1.0.0",
-      "description": "Google Calendar integration plugin for CADE AGNTS - Manage events, check availability, create Google Meet meetings, and trigger workflows on new or upcoming events.",
-      "category": "productivity",
-      "author": "CADE AGNTS Team",
-      "integrity": "sha256-UiJqyTe6Nwdd2cljPeCWY6wIvjFB6H9n1bLwVJYaVKI="
-    },
-    {
-      "file": "google-docs-plugin.agnt",
-      "displayName": "Google Docs",
-      "version": "1.0.0",
-      "description": "Google Docs integration plugin for CADE AGNTS - Create documents (including from Markdown), read, append, template with placeholder replacement, and export to PDF/HTML/Markdown.",
-      "category": "productivity",
-      "author": "CADE AGNTS Team",
-      "integrity": "sha256-eRUXyCRdwq/WyCzM7aNDt0v6x6vlap/ZQt0iNuRa2WU="
-    },
-    {
-      "file": "google-drive-plugin.agnt",
-      "displayName": "Google Drive",
-      "version": "1.0.2",
-      "description": "Google Drive integration plugin for CADE AGNTS - Manage files and folders in Google Drive.",
-      "category": "productivity",
-      "author": "CADE AGNTS",
-      "integrity": "sha256-CSDvsHscr+iQipaZ6WovkmtQMR2L/UL5dR3AlEsfyJ0="
-    },
-    {
-      "file": "google-meet-plugin.agnt",
-      "displayName": "Google Meet",
-      "version": "1.0.0",
-      "description": "Google Meet integration plugin for CADE AGNTS - Create instant meeting spaces, manage conferences, and retrieve recordings and transcripts.",
-      "category": "productivity",
-      "author": "CADE AGNTS Team",
-      "integrity": "sha256-O+tbqqS7u0v7CMopQZ7BOkp4fpgn8YqNhAgTTmEc1qg="
-    },
-    {
-      "file": "google-sheets-plugin.agnt",
-      "displayName": "Google Sheets",
-      "version": "1.0.1",
-      "description": "Google Sheets integration plugin for CADE AGNTS - Monitor new rows, read, write, append, and clear data in Google Sheets.",
-      "category": "productivity",
-      "author": "CADE AGNTS Team",
-      "integrity": "sha256-kI/r9bVplPEsn9dqN3vAAFq50UkT0D4ZsN82DKowkJo="
-    },
-    {
-      "file": "google-slides-plugin.agnt",
-      "displayName": "Google Slides",
-      "version": "1.0.0",
-      "description": "Google Slides integration plugin for CADE AGNTS - Create and manage presentations.",
-      "category": "productivity",
-      "author": "CADE AGNTS",
-      "integrity": "sha256-w9jwSrvTR/QgicvED+i6CcoZs/L73iVxeJgD5hSwtpA="
+      "integrity": "sha256-3wZH9ncUkMhkK4yjIV81HRb++MoQ1Dsc4NOufy2/yy8="
     },
     {
       "file": "iconify-icon-search.agnt",
@@ -280,96 +55,6 @@
       "integrity": "sha256-RtoeRQ/NodIavhmz69HxHv1AGW2D+hGNbx1WZwLieeo="
     },
     {
-      "file": "list-files-plugin.agnt",
-      "displayName": "List Files",
-      "version": "1.0.1",
-      "description": "Lists files in the current directory and provides their metadata.",
-      "category": "utility",
-      "author": "CADE AGNTS User",
-      "integrity": "sha256-r9g842kDMdWNR7QyvYLOG3LkDJQMFVWetLd9DREhBqg="
-    },
-    {
-      "file": "notion-plugin.agnt",
-      "displayName": "Notion",
-      "version": "1.1.1",
-      "description": "Notion integration plugin for CADE AGNTS - Search, query databases, create pages, and manage your Notion workspace.",
-      "category": "productivity",
-      "author": "CADE AGNTS Team",
-      "integrity": "sha256-fkKdqde7piyT6rBrNsOLWQIZhG+J6cEFIgq3VEWqwfU="
-    },
-    {
-      "file": "obsidian-plugin.agnt",
-      "displayName": "Obsidian",
-      "version": "1.0.3",
-      "description": "Comprehensive Obsidian Local REST API integration for CADE AGNTS. Read, write, patch, search, open notes, manage periodic notes, list tags, and execute Obsidian commands.",
-      "category": "productivity",
-      "author": "CADE AGNTS",
-      "integrity": "sha256-Pk3h8xNrRZfp7AKmb5EezkeL8qTyKPBPDo8XgqxoHdk="
-    },
-    {
-      "file": "openweathermap-api-plugin.agnt",
-      "displayName": "OpenWeatherMap",
-      "version": "1.0.0",
-      "description": "Tools for retrieving weather, forecasts, air pollution, and geocoding data from the OpenWeatherMap API.",
-      "category": "utility",
-      "author": "CADE AGNTS User",
-      "integrity": "sha256-HZ7wu2+1htXOy1GYEvTY/TP96X9TwOkSyEpT3P/MFD4="
-    },
-    {
-      "file": "random-dice-roller.agnt",
-      "displayName": "Random Dice & Coin",
-      "version": "1.0.1",
-      "description": "A utility plugin to simulate rolling dice and flipping coins for games and randomization tasks.",
-      "category": "entertainment",
-      "author": "CADE AGNTS User",
-      "integrity": "sha256-BYzZyywxN+i1KXRI/NoMe7F5zSJBpiaGPReqNcu2V+E="
-    },
-    {
-      "file": "remotion-plugin.agnt",
-      "displayName": "Remotion",
-      "version": "1.0.0",
-      "description": "Compose branded videos programmatically using Remotion. Takes a shot-list of MP4s + brand config and renders a final MP4 with animated titles, CTA pills, color grading, overlay text, and voiceover. Pairs perfectly with seedance-plugin and elevenlabs-plugin.",
-      "category": "media",
-      "author": "CADE AGNTS Team",
-      "integrity": "sha256-uy4oXEM5Z7CxCS4exJdweSSFgqNl6YJ/QdwawrPCx0o="
-    },
-    {
-      "file": "seedance-plugin.agnt",
-      "displayName": "Seedance 2.0",
-      "version": "1.1.0",
-      "description": "Generate cinematic AI video clips (5-20s) using ByteDance Seedance 2.0 via OpenRouter. Supports text-to-video, first/last-frame image conditioning, native audio-video joint generation, and multimodal reference inputs (up to 9 reference images, 3 reference videos, 3 reference audio clips for cross-scene continuity and style memory).",
-      "category": "ai",
-      "author": "CADE AGNTS Team",
-      "integrity": "sha256-MxrRP3cGR3MIVbTQPwfNv5Ne0WunBhshxW1oF7uTJys="
-    },
-    {
-      "file": "sentinel.agnt",
-      "displayName": "Sentinel Security Auditor",
-      "version": "1.0.0",
-      "description": "Drop a URL, local path, or git repo and get a comprehensive, evidence-backed security report with exact file:line:CWE findings and concrete fixes. Real scanners find the bugs (semgrep, detect-secrets, dependency audits, web recon); the LLM only explains and prioritizes — it can never invent a finding.",
-      "category": "developer",
-      "author": "CADE AGNTS",
-      "integrity": "sha256-gWKi8f0bVt0roFdj94+X3nDlGtA3xVJNebtD9jRBPzQ="
-    },
-    {
-      "file": "slack-plugin.agnt",
-      "displayName": "Slack",
-      "version": "1.0.0",
-      "description": "Slack integration plugin for CADE AGNTS - Send messages, receive messages, manage channels, and interact with Slack workspaces.",
-      "category": "social",
-      "author": "CADE AGNTS Team",
-      "integrity": "sha256-Sa8ZyTvSPP7co8trcEBaociicWOhU5wCWbBFETnoQjA="
-    },
-    {
-      "file": "stripe-plugin.agnt",
-      "displayName": "Stripe",
-      "version": "1.0.1",
-      "description": "Stripe integration plugin for CADE AGNTS - Create and send invoices with line items.",
-      "category": "finance",
-      "author": "CADE AGNTS",
-      "integrity": "sha256-QVSXziKSBp7CFR14oApI7PciZAIOCZSqBG4sFh5nm6k="
-    },
-    {
       "file": "svg-optimizer.agnt",
       "displayName": "SVG Optimizer",
       "version": "1.0.0",
@@ -379,24 +64,6 @@
       "integrity": "sha256-H/tA4vmWmfrGktQWVErcGunNMOjYFj62zWpWJHXvX0s="
     },
     {
-      "file": "telegram-toolkit.agnt",
-      "displayName": "Telegram",
-      "version": "1.2.0",
-      "description": "Telegram Bot API toolkit for CADE AGNTS - send messages/media and trigger workflows from incoming Telegram bot messages, commands, channel posts, and callback buttons.",
-      "category": "social",
-      "author": "CADE AGNTS Team",
-      "integrity": "sha256-sI68NrYnHaUCBWijlEA2fjGzBS4JGRDUhHKiY3OQu0c="
-    },
-    {
-      "file": "twitter-plugin.agnt",
-      "displayName": "X (Twitter)",
-      "version": "1.1.0",
-      "description": "X (Twitter) integration plugin for CADE AGNTS - Post, quote, reply, search, fetch tweets/conversations, manage follows, and monitor mentions.",
-      "category": "social",
-      "author": "CADE AGNTS",
-      "integrity": "sha256-yqtj3sqhqR9tipo58CYc9yKsYe9yGGun0BuVQ25OvGs="
-    },
-    {
       "file": "type-scale-calculator.agnt",
       "displayName": "Type Scale Calculator",
       "version": "1.0.0",
@@ -404,42 +71,6 @@
       "category": "design",
       "author": "CADE AGNTS",
       "integrity": "sha256-PUk/TlR3ycx3eXYSGFuDIg/KcHPyktJGUmb1RA9oYdg="
-    },
-    {
-      "file": "unsplash-plugin.agnt",
-      "displayName": "Unsplash",
-      "version": "1.0.0",
-      "description": "Unsplash integration plugin for CADE AGNTS - Search and download high-quality stock photos.",
-      "category": "media",
-      "author": "CADE AGNTS",
-      "integrity": "sha256-cqysNTcQMwwmKoZ88fWVhDIqCGVsLSd2Hwg/0QoV880="
-    },
-    {
-      "file": "unturf-ai-plugin.agnt",
-      "displayName": "Unturf AI",
-      "version": "1.0.0",
-      "description": "Unturf AI integration plugin for CADE AGNTS - Free LLM and text-to-speech services without API keys.",
-      "category": "ai",
-      "author": "CADE AGNTS",
-      "integrity": "sha256-QoCSohsEm9fXUNDgMdxAckZsN3+P1y6lg8XQJzYycgo="
-    },
-    {
-      "file": "youtube-plugin.agnt",
-      "displayName": "YouTube",
-      "version": "1.0.2",
-      "description": "YouTube integration plugin for CADE AGNTS - Manage videos, comments, playlists, and transcriptions.",
-      "category": "media",
-      "author": "CADE AGNTS",
-      "integrity": "sha256-SkA7qaCAJ8U0ZUuZuGUnBFXNW6m6nN4099I2PnAqrUg="
-    },
-    {
-      "file": "zapier-plugin.agnt",
-      "displayName": "Zapier",
-      "version": "1.0.0",
-      "description": "Zapier integration plugin for CADE AGNTS - Send data to Zapier webhooks and receive triggers from Zapier.",
-      "category": "automation",
-      "author": "CADE AGNTS Team",
-      "integrity": "sha256-Q8PNGdHqxWin1BsrimgaUKduRSVCPmNkR+K1Q9nzfxU="
     }
   ]
 }

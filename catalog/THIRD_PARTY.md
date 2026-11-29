@@ -103,6 +103,11 @@ known from Utopia, and the Design Tokens Community Group format. iconify-icon-se
 public Iconify API (https://api.iconify.design, no key) and reports each icon set's own licence
 as the API returns it; icons themselves are not bundled.
 
+folder-watcher is original to this catalogue too, GPL-3.0-or-later (`LICENSE` in the package).
+It uses only Node's own `fs.watch` and has no dependencies.
+
+Every plugin in this catalogue is either original to it or listed in the table above.
+
 contact-centre-pack is a pack made with the app's Pack Studio from this catalogue's own
 items (four contact-centre agents and two of the Twilio starter workflows), GPL-3.0-or-later
 (`LICENSE` in the package). It carries no tool code.
