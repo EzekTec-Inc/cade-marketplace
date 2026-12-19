@@ -1,0 +1,139 @@
+{
+  "_format": "cade-workflow",
+  "_version": "1.0",
+  "payload": {
+    "name": "Daily news digest by email",
+    "description": "Each morning, an AI model writes a short digest of an RSS or Atom feed's newest items and emails it to you.",
+    "category": "",
+    "nodes": [
+      {
+        "id": "daily",
+        "text": "Every Morning",
+        "type": "trigger-timer",
+        "category": "trigger",
+        "x": 160,
+        "y": 96,
+        "parameters": {
+          "scheduleType": "Rules",
+          "rules": {
+            "rule": [
+              {
+                "every": "Days",
+                "n": "",
+                "at": "08:00",
+                "on": ""
+              }
+            ]
+          },
+          "timezone": "",
+          "fireOnStart": "No"
+        }
+      },
+      {
+        "id": "feed",
+        "text": "Read Feed",
+        "type": "rss-read",
+        "category": "action",
+        "x": 160,
+        "y": 272,
+        "parameters": {
+          "url": "https://example.com/feed.xml",
+          "customFields": ""
+        },
+        "settings": {
+          "onError": "stop"
+        }
+      },
+      {
+        "id": "digest",
+        "text": "Write Digest",
+        "type": "generate-with-ai-llm",
+        "category": "action",
+        "x": 160,
+        "y": 448,
+        "parameters": {
+          "mode": "Text Generation",
+          "provider": "OpenAI",
+          "model": "gpt-4o-mini",
+          "prompt": "Write a short news digest in plain text, without Markdown, from the feed items below. Start with one sentence on the main theme, then give each item two lines: its title with a one-sentence summary, and its link. Use only what the items say.\n\n{{ ReadFeed.items.slice(0, 15).map(i => '- ' + i.title + '\\n  ' + String(i.contentSnippet || '').slice(0, 400) + '\\n  ' + i.link).join('\\n') }}",
+          "maxTokens": "",
+          "temperature": "",
+          "parseJson": []
+        },
+        "settings": {
+          "onError": "stop"
+        }
+      },
+      {
+        "id": "mail",
+        "text": "Email The Digest",
+        "type": "send-email",
+        "category": "action",
+        "x": 160,
+        "y": 624,
+        "parameters": {
+          "to": "you@example.com",
+          "subject": "Your news digest",
+          "body": "{{WriteDigest.generatedText}}",
+          "senderName": "",
+          "attachments": ""
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "daily-feed",
+        "start": {
+          "id": "daily",
+          "type": "output"
+        },
+        "end": {
+          "id": "feed",
+          "type": "input"
+        }
+      },
+      {
+        "id": "feed-digest",
+        "start": {
+          "id": "feed",
+          "type": "output"
+        },
+        "end": {
+          "id": "digest",
+          "type": "input"
+        }
+      },
+      {
+        "id": "digest-mail",
+        "start": {
+          "id": "digest",
+          "type": "output"
+        },
+        "end": {
+          "id": "mail",
+          "type": "input"
+        }
+      }
+    ],
+    "zoomLevel": 1,
+    "canvasOffsetX": 0,
+    "canvasOffsetY": 0,
+    "isTinyNodeMode": false,
+    "isShareable": false,
+    "customTools": [],
+    "canvas": {
+      "notes": [
+        {
+          "id": "setup",
+          "text": "## Daily news digest by email\n\nSet before you activate it:\n\n- **Every Morning**: runs daily at 08:00, this computer's time; change the rule's *At* for another time.\n- **Read Feed**: replace `https://example.com/feed.xml` with the address of the RSS or Atom feed to follow. The 15 newest items are sent to the model.\n- **Write Digest**: choose your AI provider and model (a key for that provider must be saved in the app).\n- **Email server**: Plugins → Email Server (the Send Email node mails through it).\n- **Email The Digest**: replace `you@example.com` with your address.\n- **Activate** the workflow: its trigger works only while it is active.",
+          "color": "yellow",
+          "x": 560,
+          "y": 96,
+          "w": 380,
+          "h": 539
+        }
+      ]
+    }
+  },
+  "exported_at": "2026-12-19T00:00:00+00:00"
+}

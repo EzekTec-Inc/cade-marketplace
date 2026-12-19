@@ -1,6 +1,24 @@
 {
   "plugins": [
     {
+      "file": "calculator.agnt",
+      "displayName": "Calculator and Unit Converter",
+      "version": "1.0.0",
+      "description": "Works out arithmetic expressions and converts units of length, mass, volume, area, speed, time, data size and temperature.",
+      "category": "utility",
+      "author": "CADE AGNTS",
+      "integrity": "sha256-DPb2Q5gcFqCbmj3WUkQy/f/H2d0RzJrrbQDjtgqtIZw="
+    },
+    {
+      "file": "calendar-events.agnt",
+      "displayName": "Calendar Events",
+      "version": "1.0.0",
+      "description": "Lists a calendar's events from its iCalendar (.ics) address, repeats included, and can start a workflow before each event.",
+      "category": "productivity",
+      "author": "CADE AGNTS",
+      "integrity": "sha256-0LJuqx//PHrHEMQtOM8cHqXe49mMkYL5Wu8k+nX1FHw="
+    },
+    {
       "file": "color-contrast-checker.agnt",
       "displayName": "Colour Contrast Checker",
       "version": "1.0.0",
@@ -28,6 +46,33 @@
       "integrity": "sha256-BquykVMwDFn/M+dUICjKq53CMSQgYc7qF97f29VrX3k="
     },
     {
+      "file": "currency-rates.agnt",
+      "displayName": "Currency Rates",
+      "version": "1.0.0",
+      "description": "Converts between currencies with Frankfurter's daily reference rates, for today or a past date. Not live market rates.",
+      "category": "utility",
+      "author": "CADE AGNTS",
+      "integrity": "sha256-ZKQSRuvdxEi1Uguzp195GnR9JRHAtztxCh1kkBtT/3c="
+    },
+    {
+      "file": "data-format-converter.agnt",
+      "displayName": "Data Format Converter",
+      "version": "1.0.0",
+      "description": "Converts data between JSON, CSV and YAML in any direction, for example a CSV export into JSON records.",
+      "category": "utility",
+      "author": "CADE AGNTS",
+      "integrity": "sha256-1RZIgTpasrJ5nFbQoLBZktMaazuMFB/vPNyFJSnS7ls="
+    },
+    {
+      "file": "date-time-tools.agnt",
+      "displayName": "Date and Time Tools",
+      "version": "1.0.0",
+      "description": "Gives the time in any zone, converts between zones, measures the time between two dates and adds time to a date.",
+      "category": "utility",
+      "author": "CADE AGNTS",
+      "integrity": "sha256-kMm38c0faODNIbloRSNpy0p2f3SmR6DMFhbl4mfbIV4="
+    },
+    {
       "file": "design-token-converter.agnt",
       "displayName": "Design Token Converter",
       "version": "1.0.0",
@@ -46,6 +91,24 @@
       "integrity": "sha256-3wZH9ncUkMhkK4yjIV81HRb++MoQ1Dsc4NOufy2/yy8="
     },
     {
+      "file": "github.agnt",
+      "displayName": "GitHub",
+      "version": "1.0.0",
+      "description": "Reads GitHub repositories, issues, pull requests, files and releases, and can start a workflow on a new issue. Read-only.",
+      "category": "development",
+      "author": "CADE AGNTS",
+      "integrity": "sha256-dyi0RJzyo6R2v44laqhLe0ZAWEQUnlAyZq+aIn4nwY4="
+    },
+    {
+      "file": "hash-and-encode.agnt",
+      "displayName": "Hash, Encode and IDs",
+      "version": "1.0.0",
+      "description": "Computes checksums and HMACs, encodes and decodes Base64, hex, URL and HTML entities, and makes UUIDs and random tokens.",
+      "category": "utility",
+      "author": "CADE AGNTS",
+      "integrity": "sha256-TqkFeDIPqOEpV0XbKSYhiDv1O+q2F6x4wRr+81ahajE="
+    },
+    {
       "file": "iconify-icon-search.agnt",
       "displayName": "Iconify Icon Search",
       "version": "1.0.0",
@@ -53,6 +116,69 @@
       "category": "design",
       "author": "CADE AGNTS",
       "integrity": "sha256-RtoeRQ/NodIavhmz69HxHv1AGW2D+hGNbx1WZwLieeo="
+    },
+    {
+      "file": "markdown-to-html.agnt",
+      "displayName": "Markdown to HTML",
+      "version": "1.0.0",
+      "description": "Converts Markdown (with GitHub-style tables, task lists and strikethrough) into HTML, as a fragment or a complete page.",
+      "category": "utility",
+      "author": "CADE AGNTS",
+      "integrity": "sha256-KMGSLn664BzKPHxYPIYOUHDgw3s+oFk7mcdxLl8rG+I="
+    },
+    {
+      "file": "obsidian-vault.agnt",
+      "displayName": "Obsidian Vault",
+      "version": "1.0.0",
+      "description": "Lists, searches, reads and writes the Markdown notes of an Obsidian vault folder on this computer.",
+      "category": "productivity",
+      "author": "CADE AGNTS",
+      "integrity": "sha256-DrpMvqKOWZjGRHQuMIyTtabst5Ki6xkyO/1OccQfqHw="
+    },
+    {
+      "file": "qr-code-generator.agnt",
+      "displayName": "QR Code Generator",
+      "version": "1.0.0",
+      "description": "Makes a QR code for a link or any text as an SVG image, with a choice of size, colours, margin and error correction.",
+      "category": "utility",
+      "author": "CADE AGNTS",
+      "integrity": "sha256-s5BjS2DqHRph9ayO8wiVytk94PkOgKy56F0qaJgzxqw="
+    },
+    {
+      "file": "release-pack.agnt",
+      "displayName": "Release Pack",
+      "version": "1.0.0",
+      "description": "Three release agents: pull request describer, release notes writer and dependency watch. They read GitHub with the GitHub plugin.",
+      "category": "development",
+      "author": "CADE AGNTS",
+      "integrity": "sha256-zBKB9L6CmZDJCAgNv7szOAbDRMlBnVbWhXP0n6+f04I="
+    },
+    {
+      "file": "research-pack.agnt",
+      "displayName": "Research Pack",
+      "version": "1.0.0",
+      "description": "Three research agents (research analyst, competitor watch, report writer) with a daily news digest workflow.",
+      "category": "productivity",
+      "author": "CADE AGNTS",
+      "integrity": "sha256-nkAbM2EowZ4meibubEUlD3xEi1KWO4albFgIg2hkji4="
+    },
+    {
+      "file": "rss-reader.agnt",
+      "displayName": "RSS and Atom Reader",
+      "version": "1.0.0",
+      "description": "Reads an RSS or Atom feed and returns its latest items, and can start a workflow for each new item.",
+      "category": "utility",
+      "author": "CADE AGNTS",
+      "integrity": "sha256-cpwNojr3MOY2jhS6yngn9j94A91lKteEMlQA/qu2RK0="
+    },
+    {
+      "file": "support-desk-pack.agnt",
+      "displayName": "Support Desk Pack",
+      "version": "1.0.0",
+      "description": "Three support agents (first responder, answers from your documents, inbox triage) with email-reply and form-intake workflows.",
+      "category": "productivity",
+      "author": "CADE AGNTS",
+      "integrity": "sha256-jOh78DwVB00JszTeBvqF+6p+6n+H9QSajeofo0D3XG0="
     },
     {
       "file": "svg-optimizer.agnt",
@@ -64,6 +190,15 @@
       "integrity": "sha256-H/tA4vmWmfrGktQWVErcGunNMOjYFj62zWpWJHXvX0s="
     },
     {
+      "file": "text-diff.agnt",
+      "displayName": "Text Compare",
+      "version": "1.0.0",
+      "description": "Compares two texts line by line and returns what was added and removed as a unified diff, with the counts.",
+      "category": "utility",
+      "author": "CADE AGNTS",
+      "integrity": "sha256-nnc5xuvGkyWMIaCEPTOIOQwLRq4j/8YOB8w3clQVZNg="
+    },
+    {
       "file": "type-scale-calculator.agnt",
       "displayName": "Type Scale Calculator",
       "version": "1.0.0",
@@ -71,6 +206,24 @@
       "category": "design",
       "author": "CADE AGNTS",
       "integrity": "sha256-PUk/TlR3ycx3eXYSGFuDIg/KcHPyktJGUmb1RA9oYdg="
+    },
+    {
+      "file": "weather-forecast.agnt",
+      "displayName": "Weather Forecast",
+      "version": "1.0.0",
+      "description": "Current weather and a forecast of up to 16 days for a place, from Open-Meteo, whose free service is for non-commercial use.",
+      "category": "utility",
+      "author": "CADE AGNTS",
+      "integrity": "sha256-rX45I3jbvig5W+JHHLd7OTs7sZm/pnE8dMXaFzc302Y="
+    },
+    {
+      "file": "wikipedia-lookup.agnt",
+      "displayName": "Wikipedia Lookup",
+      "version": "1.0.0",
+      "description": "Searches Wikipedia in any of its languages and returns an article's summary or full text, with its address for credit.",
+      "category": "utility",
+      "author": "CADE AGNTS",
+      "integrity": "sha256-o+Xcvp+enxYyeg5tsx80huIzf9rJGHrx0PPAYxIe/L4="
     }
   ]
 }

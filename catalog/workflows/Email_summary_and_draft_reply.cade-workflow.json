@@ -1,0 +1,144 @@
+{
+  "_format": "cade-workflow",
+  "_version": "1.0",
+  "payload": {
+    "name": "Email summary and draft reply",
+    "description": "An AI model summarises each new email and drafts a reply, and both are emailed to you. Nothing goes to the sender.",
+    "category": "",
+    "nodes": [
+      {
+        "id": "new",
+        "text": "New Email",
+        "type": "receive-email",
+        "category": "trigger",
+        "x": 160,
+        "y": 96,
+        "parameters": {
+          "emailConfig": "Custom IMAP",
+          "imapUser": "",
+          "imapPassword": "",
+          "imapHost": "",
+          "imapPort": "993",
+          "imapTls": "true",
+          "mailbox": "INBOX",
+          "action": "Nothing",
+          "downloadAttachments": false,
+          "format": "Simple",
+          "searchRules": "",
+          "reconnectMinutes": ""
+        }
+      },
+      {
+        "id": "own",
+        "text": "Not My Own Summary",
+        "type": "if",
+        "category": "utility",
+        "x": 160,
+        "y": 272,
+        "parameters": {
+          "itemsFrom": "",
+          "conditions": [
+            {
+              "left": "{{$json.subject}}",
+              "type": "string",
+              "operator": "notContains",
+              "right": "Summary and draft reply:"
+            }
+          ],
+          "ignoreCase": false,
+          "looseTypes": false
+        }
+      },
+      {
+        "id": "draft",
+        "text": "Summarise And Draft",
+        "type": "generate-with-ai-llm",
+        "category": "action",
+        "x": 160,
+        "y": 448,
+        "parameters": {
+          "mode": "Text Generation",
+          "provider": "OpenAI",
+          "model": "gpt-4o-mini",
+          "prompt": "Below is an email I received. Answer in plain text, without Markdown, in two parts.\n\nSummary: two or three sentences on what the sender says and wants.\n\nDraft reply: a short, polite reply I could send, in the language of the email. Do not invent facts; where the answer needs my decision or a detail you don't have, write it in [square brackets].\n\nFrom: {{NewEmail.from}}\nSubject: {{NewEmail.subject}}\n\n{{ String(NewEmail.body || '').slice(0, 6000) }}",
+          "maxTokens": "",
+          "temperature": "",
+          "parseJson": []
+        },
+        "settings": {
+          "onError": "stop"
+        }
+      },
+      {
+        "id": "mail",
+        "text": "Email It To Me",
+        "type": "send-email",
+        "category": "action",
+        "x": 160,
+        "y": 624,
+        "parameters": {
+          "to": "you@example.com",
+          "subject": "Summary and draft reply: {{NewEmail.subject}}",
+          "body": "From: {{NewEmail.from}}\nSubject: {{NewEmail.subject}}\n\n{{SummariseAndDraft.generatedText}}",
+          "senderName": "",
+          "attachments": ""
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "new-own",
+        "start": {
+          "id": "new",
+          "type": "output"
+        },
+        "end": {
+          "id": "own",
+          "type": "input"
+        }
+      },
+      {
+        "id": "own-draft",
+        "start": {
+          "id": "own",
+          "type": "out_0"
+        },
+        "end": {
+          "id": "draft",
+          "type": "input"
+        }
+      },
+      {
+        "id": "draft-mail",
+        "start": {
+          "id": "draft",
+          "type": "output"
+        },
+        "end": {
+          "id": "mail",
+          "type": "input"
+        }
+      }
+    ],
+    "zoomLevel": 1,
+    "canvasOffsetX": 0,
+    "canvasOffsetY": 0,
+    "isTinyNodeMode": false,
+    "isShareable": false,
+    "customTools": [],
+    "canvas": {
+      "notes": [
+        {
+          "id": "setup",
+          "text": "## Email summary and draft reply\n\nSet before you activate it:\n\n- **New Email**: your mailbox's IMAP host, user and password (port 993 with TLS unless your provider says otherwise). Messages are left unread.\n- **Summarise And Draft**: choose your AI provider and model (a key for that provider must be saved in the app). The email's sender, subject and first 6,000 characters are sent to that provider.\n- **Email server**: Plugins → Email Server (the Send Email node mails through it).\n- **Email It To Me**: replace `you@example.com` with your own address. Keep it yours: this node is the only one that sends, and it never writes to the original sender.\n- **Activate** the workflow: its trigger works only while it is active. Only mail that arrives after that is handled.\n\n**Not My Own Summary** skips mails whose subject contains `Summary and draft reply:`, so a summary that lands in the same mailbox does not start another run. If you change the subject in **Email It To Me**, change it there too.",
+          "color": "yellow",
+          "x": 560,
+          "y": 96,
+          "w": 380,
+          "h": 734
+        }
+      ]
+    }
+  },
+  "exported_at": "2026-12-19T00:00:00+00:00"
+}

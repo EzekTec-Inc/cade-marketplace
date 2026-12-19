@@ -81,6 +81,10 @@ Drafter, Call Quality Reviewer, Knowledge Base Answerer, Meeting Notes Agent and
 Builder. The four contact-centre agents work on a transcript, summary or documents given to
 them in the chat or as files; the app has no chat tool that reads its call log.
 
+Ten agents added on 2026-12-19 are original to this catalogue too: Inbox Triage, Support
+First Responder, Research Analyst, Competitor Watch, Pull Request Describer, Release Notes
+Writer, Dependency Watch, Wiki Maintainer, Data Analyst and Report Writer.
+
 The MIT licence texts for these agents: wshobson/agents, Copyright (c) 2024 Seth Hobson;
 VoltAgent/awesome-claude-code-subagents, Copyright (c) 2025 VoltAgent. Both are the standard
 MIT licence ("Permission is hereby granted, free of charge, … The above copyright notice and
@@ -93,6 +97,9 @@ are at the sources' `LICENSE` files and in `licenses/` below.
 | Item | Source | Version | Licence | Changed |
 |---|---|---|---|---|
 | svg-optimizer: `node_modules/svgo/dist/svgo.browser.js` | https://www.npmjs.com/package/svgo (tarball https://registry.npmjs.org/svgo/-/svgo-3.3.2.tgz) | svgo 3.3.2, sha512-OoohrmuUlBs8B8o6MB2Aevn+pRIH9zDALSR+6hhqVfa6fRwG/Qw9VUMSMW9VNg2CFc/MTIfabtdOVl9ODIJjpw== | MIT (Kir Belevich); bundled dependencies MIT, ISC, BSD-2-Clause, BSD-3-Clause, CC0-1.0 | Unchanged file. `package.json` trimmed to name, version, licence and the `./browser` export; `LICENSE`, `README.md` and `THIRD_PARTY_LICENSES.txt` (the bundled dependencies' licence texts) included. svgo 4.x was not used because its parser dependency `sax` 1.6.1 is BlueOak-1.0.0. |
+| data-format-converter: `node_modules/js-yaml/dist/js-yaml.mjs` | https://www.npmjs.com/package/js-yaml (tarball https://registry.npmjs.org/js-yaml/-/js-yaml-5.6.1.tgz) | js-yaml 5.6.1, sha512-4JvNA7WykflevZVCbqF7eXF6rlAf6MJnjaHtglP4ZL5IILblKtqDvlrQPoGZ9UayRXn+C8SRMCMj7YV7YJlPrw== | MIT (Vitaly Puzrin) | Unchanged file. `package.json` trimmed to name, version, licence and the export; `LICENSE` included. |
+| markdown-to-html: `node_modules/marked/lib/marked.esm.js` | https://www.npmjs.com/package/marked (tarball https://registry.npmjs.org/marked/-/marked-18.4.2.tgz) | marked 18.4.2, sha512-EHujIgGWudiac7qfNcbxZNaxyQej0dGsZhcxGzbnO4HeqaAntrvOnVE5RGrDRMMLjnmooblSINei/xD05Ma0wQ== | MIT (MarkedJS, Christopher Jeffrey); the Markdown name and syntax BSD-3-Clause (John Gruber) | Unchanged file. `package.json` trimmed as above; `LICENSE` (both texts) included. |
+| qr-code-generator: `node_modules/qrcode-generator/dist/qrcode.mjs` | https://www.npmjs.com/package/qrcode-generator (tarball https://registry.npmjs.org/qrcode-generator/-/qrcode-generator-2.0.4.tgz) | qrcode-generator 2.0.4, sha512-mZSiP6RnbHl4xL2Ap5HfkjLnmxfKcPWpWe/c+5XxCuetEenqmNFf1FH/ftXPCtFG5/TDobjsjz6sSNL0Sr8Z9g== | MIT (Kazuhiko Arase) | Unchanged file. `package.json` trimmed as above. The package ships no licence file: `LICENSE` here is the standard MIT text with the copyright line from the file's own header. "QR Code" is a registered trademark of DENSO WAVE INCORPORATED. |
 
 The other five plugins (color-contrast-checker, color-palette-generator,
 type-scale-calculator, design-token-converter, iconify-icon-search) and svg-optimizer's own
@@ -106,7 +113,24 @@ as the API returns it; icons themselves are not bundled.
 folder-watcher is original to this catalogue too, GPL-3.0-or-later (`LICENSE` in the package).
 It uses only Node's own `fs.watch` and has no dependencies.
 
+Fourteen plugins added on 2026-12-19 are original to this catalogue, GPL-3.0-or-later
+(`LICENSE` in each package): calculator, date-time-tools, data-format-converter, text-diff,
+qr-code-generator, hash-and-encode, markdown-to-html, rss-reader, wikipedia-lookup,
+weather-forecast, currency-rates, github, obsidian-vault and calendar-events. Three of them
+bundle one library file each, listed in the table above; the rest use only Node's own modules.
+Four call public services with no key and bundle none of their content: Wikipedia's REST and
+Action APIs (article text is CC BY-SA 4.0; the tools return each article's address for credit),
+Open-Meteo (free service for non-commercial use, https://open-meteo.com/en/terms), Frankfurter
+(https://frankfurter.dev, reference rates) and GitHub's REST API (a token is optional).
+calendar-events reads iCalendar files (RFC 5545) with its own reader; text-diff uses Myers'
+difference algorithm; obsidian-vault reads and writes plain Markdown files and uses no Obsidian
+code.
+
 Every plugin in this catalogue is either original to it or listed in the table above.
+
+research-pack, support-desk-pack and release-pack (2026-12-19) are packs of this catalogue's
+own agents and workflows, GPL-3.0-or-later (`LICENSE` in each package). They carry no tool
+code.
 
 contact-centre-pack is a pack made with the app's Pack Studio from this catalogue's own
 items (four contact-centre agents and two of the Twilio starter workflows), GPL-3.0-or-later
@@ -118,6 +142,14 @@ The eight widgets (spend-today, run-queue, recent-runs, goal-progress, agent-ros
 active-workflows, clock-and-next-schedule, notes-scratchpad) are original to this catalogue,
 GPL-3.0-or-later. Each is one HTML page with no outside scripts, fonts or requests; it reads
 the app's own local API through the widget SDK.
+
+Five widgets added on 2026-12-19 (failed-runs, waiting-for-your-answer, upcoming-schedules,
+run-a-workflow, ask-an-agent) are original to this catalogue too, GPL-3.0-or-later, and are
+built the same way.
+
+Six workflows added on 2026-12-19 are original to this catalogue, GPL-3.0-or-later, and use
+only the app's built-in nodes: Daily news digest by email, Website-change monitor, Email
+summary and draft reply, Form intake to database, S3 CSV clean-up and Workflow error alert.
 
 The five Twilio workflows are the starter workflows CADE AGNTS itself ships
 (`assets/templates/twilio/` in the app's repository), GPL-3.0-or-later.

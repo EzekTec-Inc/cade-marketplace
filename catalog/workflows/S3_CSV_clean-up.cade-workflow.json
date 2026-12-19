@@ -1,0 +1,128 @@
+{
+  "_format": "cade-workflow",
+  "_version": "1.0",
+  "payload": {
+    "name": "S3 CSV clean-up",
+    "description": "Reads a CSV file from an S3 bucket, removes blank lines and repeated rows, and writes the result back.",
+    "category": "",
+    "nodes": [
+      {
+        "id": "start",
+        "text": "Run",
+        "type": "manual-trigger",
+        "category": "trigger",
+        "x": 160,
+        "y": 96,
+        "parameters": {}
+      },
+      {
+        "id": "get",
+        "text": "Get CSV",
+        "type": "aws-s3",
+        "category": "action",
+        "x": 160,
+        "y": 272,
+        "parameters": {
+          "connection": "",
+          "operation": "Get Object",
+          "region": "",
+          "bucket": "my-bucket",
+          "key": "in/data.csv"
+        },
+        "settings": {
+          "onError": "stop"
+        }
+      },
+      {
+        "id": "clean",
+        "text": "Clean Rows",
+        "type": "code",
+        "category": "utility",
+        "x": 160,
+        "y": 448,
+        "parameters": {
+          "language": "JavaScript",
+          "mode": "Run once for all items",
+          "itemsFrom": "",
+          "code": "// The CSV text is in `content`. Keep the header, drop blank lines and repeated rows.\nconst lines = String($input.first().json.content || '').split(/\\r?\\n/).filter(l => l.trim() !== '');\nconst [header, ...rows] = lines;\nconst unique = [...new Set(rows)];\nreturn [{ csv: [header, ...unique].join('\\n') + '\\n', rowsIn: rows.length, rowsOut: unique.length }];"
+        },
+        "settings": {
+          "onError": "stop"
+        }
+      },
+      {
+        "id": "put",
+        "text": "Put CSV",
+        "type": "aws-s3",
+        "category": "action",
+        "x": 160,
+        "y": 624,
+        "parameters": {
+          "connection": "",
+          "operation": "Put Object",
+          "region": "",
+          "bucket": "my-bucket",
+          "key": "out/data.csv",
+          "content": "{{CleanRows.items[0].csv}}",
+          "contentBase64": "",
+          "contentType": "text/csv"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "start-get",
+        "start": {
+          "id": "start",
+          "type": "output"
+        },
+        "end": {
+          "id": "get",
+          "type": "input"
+        }
+      },
+      {
+        "id": "get-clean",
+        "start": {
+          "id": "get",
+          "type": "output"
+        },
+        "end": {
+          "id": "clean",
+          "type": "input"
+        }
+      },
+      {
+        "id": "clean-put",
+        "start": {
+          "id": "clean",
+          "type": "output"
+        },
+        "end": {
+          "id": "put",
+          "type": "input"
+        }
+      }
+    ],
+    "zoomLevel": 1,
+    "canvasOffsetX": 0,
+    "canvasOffsetY": 0,
+    "isTinyNodeMode": false,
+    "isShareable": false,
+    "customTools": [],
+    "canvas": {
+      "notes": [
+        {
+          "id": "setup",
+          "text": "## S3 CSV clean-up\n\nSet before you run it:\n\n- **AWS connection**: Plugins → Integrations → Amazon Web Services, with an access key that may read and write the bucket.\n- **Get CSV** and **Put CSV**: type that connection's name in *Connection*.\n- **Get CSV**: replace `my-bucket` and `in/data.csv` with your bucket and the key of the file to read.\n- **Put CSV**: replace `my-bucket` and `out/data.csv` with the bucket and key to write. A file already under that key is overwritten.\n- **Clean Rows**: the JavaScript that changes the CSV text; replace it with your own processing if you need something else.\n\nIt runs when you press **Run Workflow** on the canvas.",
+          "color": "yellow",
+          "x": 560,
+          "y": 96,
+          "w": 380,
+          "h": 587
+        }
+      ]
+    }
+  },
+  "exported_at": "2026-12-19T00:00:00+00:00"
+}
