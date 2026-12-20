@@ -1,0 +1,68 @@
+{
+  "_format": "cade-workflow",
+  "_version": "1.0",
+  "payload": {
+    "name": "Workflow error alert",
+    "description": "Emails you when another workflow fails: the workflow's name, the node that failed and the error message.",
+    "category": "",
+    "nodes": [
+      {
+        "id": "failed",
+        "text": "Workflow Failed",
+        "type": "error-trigger",
+        "category": "trigger",
+        "x": 160,
+        "y": 96,
+        "parameters": {}
+      },
+      {
+        "id": "mail",
+        "text": "Email The Alert",
+        "type": "send-email",
+        "category": "action",
+        "x": 160,
+        "y": 272,
+        "parameters": {
+          "to": "you@example.com",
+          "subject": "Workflow failed: {{WorkflowFailed.workflow.name}}",
+          "body": "A workflow run failed.\n\nWorkflow: {{WorkflowFailed.workflow.name}}\nNode: {{WorkflowFailed.execution.lastNodeExecuted}}\nError: {{WorkflowFailed.execution.error.message}}\n\nRun: {{WorkflowFailed.execution.id}} (started by: {{WorkflowFailed.execution.mode}})",
+          "senderName": "",
+          "attachments": ""
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "failed-mail",
+        "start": {
+          "id": "failed",
+          "type": "output"
+        },
+        "end": {
+          "id": "mail",
+          "type": "input"
+        }
+      }
+    ],
+    "zoomLevel": 1,
+    "canvasOffsetX": 0,
+    "canvasOffsetY": 0,
+    "isTinyNodeMode": false,
+    "isShareable": false,
+    "customTools": [],
+    "canvas": {
+      "notes": [
+        {
+          "id": "setup",
+          "text": "## Workflow error alert\n\nSet before you use it:\n\n- **Email server**: Plugins → Email Server (the Send Email node mails through it).\n- **Email The Alert**: replace `you@example.com` with your address.\n- **In each workflow to watch**: Library → Workflows, select the workflow, and in its details panel choose this workflow under **Error Workflow**.\n\nThis workflow does not need to be active. A run you start by hand on the canvas shows its error there and sends no alert; runs started by a trigger do.",
+          "color": "yellow",
+          "x": 560,
+          "y": 96,
+          "w": 380,
+          "h": 449
+        }
+      ]
+    }
+  },
+  "exported_at": "2026-12-19T00:00:00+00:00"
+}

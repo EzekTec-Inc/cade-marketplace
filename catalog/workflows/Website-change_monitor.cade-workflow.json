@@ -1,0 +1,256 @@
+{
+  "_format": "cade-workflow",
+  "_version": "1.0",
+  "payload": {
+    "name": "Website-change monitor",
+    "description": "Checks a web page every hour and emails you when its text has changed since the last check.",
+    "category": "",
+    "nodes": [
+      {
+        "id": "hourly",
+        "text": "Every Hour",
+        "type": "trigger-timer",
+        "category": "trigger",
+        "x": 160,
+        "y": 96,
+        "parameters": {
+          "scheduleType": "Rules",
+          "rules": {
+            "rule": [
+              {
+                "every": "Hours",
+                "n": "1",
+                "at": "",
+                "on": ""
+              }
+            ]
+          },
+          "timezone": "",
+          "fireOnStart": "Yes"
+        }
+      },
+      {
+        "id": "page",
+        "text": "Get Page",
+        "type": "web-scrape",
+        "category": "action",
+        "x": 160,
+        "y": 272,
+        "parameters": {
+          "url": "https://example.com/"
+        },
+        "settings": {
+          "onError": "stop"
+        }
+      },
+      {
+        "id": "print",
+        "text": "Fingerprint",
+        "type": "crypto",
+        "category": "utility",
+        "x": 160,
+        "y": 448,
+        "parameters": {
+          "action": "Hash",
+          "type": "SHA256",
+          "value": "{{GetPage.textContent}}",
+          "secret": "",
+          "privateKey": "",
+          "encoding": "hex"
+        }
+      },
+      {
+        "id": "last",
+        "text": "Last Saved",
+        "type": "database-operation",
+        "category": "utility",
+        "x": 160,
+        "y": 624,
+        "parameters": {
+          "database": "This app (local)",
+          "operation": "SELECT",
+          "tableName": "website_monitor",
+          "columns": "fingerprint",
+          "condition": "ORDER BY created_at DESC, id DESC LIMIT 1"
+        },
+        "settings": {
+          "onError": "stop"
+        }
+      },
+      {
+        "id": "changed",
+        "text": "Changed",
+        "type": "if",
+        "category": "utility",
+        "x": 160,
+        "y": 800,
+        "parameters": {
+          "itemsFrom": "",
+          "conditions": [
+            {
+              "left": "{{Fingerprint.result}}",
+              "type": "string",
+              "operator": "notEquals",
+              "right": "{{LastSaved.result[0].fingerprint}}"
+            }
+          ],
+          "ignoreCase": false,
+          "looseTypes": false
+        }
+      },
+      {
+        "id": "save",
+        "text": "Save Fingerprint",
+        "type": "database-operation",
+        "category": "utility",
+        "x": 160,
+        "y": 976,
+        "parameters": {
+          "database": "This app (local)",
+          "operation": "INSERT",
+          "tableName": "website_monitor",
+          "columns": "fingerprint",
+          "values": "'{{Fingerprint.result}}'"
+        },
+        "settings": {
+          "onError": "stop"
+        }
+      },
+      {
+        "id": "seen",
+        "text": "Seen Before",
+        "type": "if",
+        "category": "utility",
+        "x": 160,
+        "y": 1152,
+        "parameters": {
+          "itemsFrom": "",
+          "conditions": [
+            {
+              "left": "{{len(LastSaved.result)}}",
+              "type": "number",
+              "operator": "gt",
+              "right": "0"
+            }
+          ],
+          "ignoreCase": false,
+          "looseTypes": true
+        }
+      },
+      {
+        "id": "mail",
+        "text": "Email The Change",
+        "type": "send-email",
+        "category": "action",
+        "x": 160,
+        "y": 1328,
+        "parameters": {
+          "to": "you@example.com",
+          "subject": "The page you are watching has changed",
+          "body": "The page's text is different from the last check. Its text now:\n\n{{GetPage.textContent}}",
+          "senderName": "",
+          "attachments": ""
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "hourly-page",
+        "start": {
+          "id": "hourly",
+          "type": "output"
+        },
+        "end": {
+          "id": "page",
+          "type": "input"
+        }
+      },
+      {
+        "id": "page-print",
+        "start": {
+          "id": "page",
+          "type": "output"
+        },
+        "end": {
+          "id": "print",
+          "type": "input"
+        }
+      },
+      {
+        "id": "print-last",
+        "start": {
+          "id": "print",
+          "type": "output"
+        },
+        "end": {
+          "id": "last",
+          "type": "input"
+        }
+      },
+      {
+        "id": "last-changed",
+        "start": {
+          "id": "last",
+          "type": "output"
+        },
+        "end": {
+          "id": "changed",
+          "type": "input"
+        }
+      },
+      {
+        "id": "changed-save",
+        "start": {
+          "id": "changed",
+          "type": "out_0"
+        },
+        "end": {
+          "id": "save",
+          "type": "input"
+        }
+      },
+      {
+        "id": "save-seen",
+        "start": {
+          "id": "save",
+          "type": "output"
+        },
+        "end": {
+          "id": "seen",
+          "type": "input"
+        }
+      },
+      {
+        "id": "seen-mail",
+        "start": {
+          "id": "seen",
+          "type": "out_0"
+        },
+        "end": {
+          "id": "mail",
+          "type": "input"
+        }
+      }
+    ],
+    "zoomLevel": 1,
+    "canvasOffsetX": 0,
+    "canvasOffsetY": 0,
+    "isTinyNodeMode": false,
+    "isShareable": false,
+    "customTools": [],
+    "canvas": {
+      "notes": [
+        {
+          "id": "setup",
+          "text": "## Website-change monitor\n\nSet before you activate it:\n\n- **Get Page**: replace `https://example.com/` with the address of the page to watch.\n- **Every Hour**: change the rule for another interval. It also checks once when you activate it.\n- **Email server**: Plugins → Email Server (the Send Email node mails through it).\n- **Email The Change**: replace `you@example.com` with your address.\n- **Activate** the workflow: its trigger works only while it is active.\n\nThe first check only saves the page's fingerprint (in this app's local table `website_monitor`); you are emailed from the first change on. The page's main text is what is compared.",
+          "color": "yellow",
+          "x": 560,
+          "y": 96,
+          "w": 380,
+          "h": 566
+        }
+      ]
+    }
+  },
+  "exported_at": "2026-12-19T00:00:00+00:00"
+}
